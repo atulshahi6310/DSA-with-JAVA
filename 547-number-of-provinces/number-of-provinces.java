@@ -1,24 +1,23 @@
 class Solution {
-    public static void dfs(int city ,int[][] isConnected ,boolean[] visited){
-        visited[city] = true;
-        for(int nextCity =0; nextCity <isConnected.length; nextCity++){
-
-            if (isConnected[city][nextCity] == 1 && visited[nextCity] == false) {
-                dfs(nextCity, isConnected, visited);
-            }
-            
-        }
-    }
     public int findCircleNum(int[][] isConnected) {
         int n = isConnected.length;
-        boolean [] visited = new boolean[n];
+        boolean[] vis = new boolean[n];
         int count =0;
-        for(int city=0;city<n;city++){
-            if(!visited[city]){
+        for(int city =0; city<n;city++){
+            if(!vis[city]){
                 count++;
-                dfs(city,isConnected,visited);
+                dfs(city,isConnected,vis);
             }
         }
         return count;
+    }
+
+    public static void dfs(int city ,int[][] isConnected ,boolean[] vis){
+        vis[city] = true;
+        for(int nextcity =0; nextcity <isConnected.length;nextcity++){  
+            if(isConnected[city][nextcity] ==1 && vis[nextcity] == false){
+                dfs(nextcity,isConnected,vis);
+            }
+        }
     }
 }
